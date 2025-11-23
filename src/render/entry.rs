@@ -54,7 +54,7 @@ fn render_connections(skia: &mut Skia, world_state: &WorldState, world_fixed: &m
 fn render_territories(skia: &mut Skia, world_fixed: &WorldFixed) {
     for territory in world_fixed.territories.values() {
         for polygon in &territory.polygons {
-            skia.get_canvas().draw_picture(polygon.pic.as_ref(), None, None);
+            skia.get_canvas().draw_path(polygon.path.as_ref(), polygon.paint.as_ref());
         }
     }
 }

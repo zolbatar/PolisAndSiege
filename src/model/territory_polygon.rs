@@ -4,7 +4,8 @@ use skia_safe::{Color, Paint, PaintStyle, Path, Picture, PictureRecorder, Rect};
 
 #[derive(Debug)]
 pub struct TerritoryPolygon {
-    pub pic: Picture,
+    pub path: Path,
+    pub paint: Paint,
 }
 
 impl TerritoryPolygon {
@@ -23,15 +24,9 @@ impl TerritoryPolygon {
         }
         path.close();
 
-        // And draw to a Picture
-        let mut recorder = PictureRecorder::new();
-        let canvas = recorder.begin_recording(Rect::from_wh(0.0, 0.0), None);
-        //paint.set_shader(skia.halftone(territories.get(territory).unwrap().colour));
-        canvas.draw_path(&path, &paint);
-        let pic = recorder.finish_recording_as_picture(None).unwrap();
-
         Self {
-            pic,
+            path,
+            paint,
         }
     }
 }
